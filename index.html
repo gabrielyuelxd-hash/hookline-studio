@@ -122,7 +122,7 @@ footer p{margin:0;opacity:.8}
 .chip svg{width:22px;height:22px;flex:none}
 .chip.c1{left:0;top:16%}
 .chip.c2{right:0;top:44%;animation-delay:-2s}
-.chip.c3{left:3%;bottom:15%;animation-delay:-4s}
+.chip.c3{left:0;bottom:27%;animation-delay:-4s}
 @keyframes float{50%{transform:translateY(-7px)}}
 .pic small{color:var(--soft);font-size:13px}
 .strip{background:var(--ink);color:var(--bg);padding:16px max(5vw,16px)}
@@ -136,7 +136,12 @@ footer p{margin:0;opacity:.8}
 .step span{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--coral);color:#fff!important;margin-bottom:12px}
 .step{border-top:0!important;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px!important}
 @media(max-width:760px){.phone{width:min(62%,270px)}.chip{font-size:12.5px;padding:8px 11px}.navcta{display:none}}
-.screen video{transition:opacity .25s}
+.track{position:absolute;inset:0;cursor:pointer}
+.track video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:translateX(100%);transition:transform .5s cubic-bezier(.45,0,.15,1)}
+.track video.cur{transform:translateX(0)}
+.segs{position:absolute;top:8.2%;left:5%;right:5%;display:flex;gap:4px}
+.segs i{flex:1;height:2.5px;border-radius:2px;background:rgba(255,255,255,.35);overflow:hidden}
+.segs b{display:block;height:100%;background:#fff;transform-origin:left;transform:scaleX(0)}
 @media(prefers-reduced-motion:reduce){.chip,.prog i{animation:none}.kara span{transition:none}}
 @media(max-width:980px){.plans{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.hero .wrap,.two{grid-template-columns:minmax(0,1fr)}.gets{grid-template-columns:minmax(0,1fr)}.who{grid-template-columns:minmax(0,1fr)}.links{display:none}.lang{margin-left:auto}}
@@ -163,8 +168,9 @@ footer p{margin:0;opacity:.8}
     <div class="halo"></div>
     <div class="phone"><b class="l1"></b><b class="l2"></b><b class="l3"></b><b class="r1"></b>
       <div class="screen">
-        <video id="heroV" src="hero.mp4" autoplay muted playsinline preload="auto" aria-label="Demo product commercials"></video>
+        <div class="track" id="track" aria-label="Demo product commercials"><video class="cur" src="hero.mp4" autoplay muted playsinline preload="auto"></video><video src="cafe.mp4" muted playsinline preload="auto"></video><video src="tenis.mp4" muted playsinline preload="auto"></video></div>
         <div class="shade"></div>
+        <div class="segs" id="segs"><i><b></b></i><i><b></b></i><i><b></b></i></div>
         <div class="island"><i></i></div>
         <div class="status"><span>9:41</span><svg viewBox="0 0 58 12" fill="#fff" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/><path d="M30 2.2c2.6 0 5 1 6.800 2.700l-1.300 1.400A7.900 7.900 0 0 0 30 4.200c-2.100 0-4 .8-5.500 2.100l-1.300-1.400A9.900 9.900 0 0 1 30 2.200zm0 3.900c1.500 0 2.900.6 4 1.600l-1.400 1.400a3.800 3.800 0 0 0-5.200 0L26 7.700c1.100-1 2.500-1.600 4-1.600zm0 3.500 1.500 1.600L30 12l-1.500-.8z"/><rect x="41" y="1" width="14" height="10" rx="3" fill="none" stroke="#fff" stroke-opacity=".6"/><rect x="42.500" y="2.500" width="10" height="7" rx="1.800"/><rect x="56" y="4" width="1.500" height="4" rx=".7" fill-opacity=".6"/></svg></div>
         <p class="kara" id="kara" aria-hidden="true"></p>
@@ -174,7 +180,7 @@ footer p{margin:0;opacity:.8}
           <svg viewBox="0 0 24 24" fill="#fff"><path d="M21.500 3 2.500 10.300l6.800 2.500L19 5.500l-7.300 9.200 2.600 6.800z"/></svg>
         </div>
         <div class="meta"><div class="acct"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#e85d3f"/><circle cx="13" cy="7.5" r="2.4" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M13 10v9.5a5 5 0 0 0 10 0V16" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/><path d="M19.2 17.2 23 12.6l3.8 4.6z" fill="#fff"/></svg><span data-i="handle"></span><em data-i="follow"></em></div><p id="desc"></p></div>
-        <div class="prog"><i id="progI"></i></div>
+        
         <div class="homebar"></div>
         <div class="glare"></div>
       </div>
@@ -281,19 +287,30 @@ brT:"Tell us about your project",brS:"It takes 2 minutes. We'll reply with next 
 fName:"Name",fMail:"Email",fPhone:"WhatsApp or phone",fBrand:"Brand or Instagram handle",fPlan:"Plan",fBiz:"What do you sell?",fGoal:"What should the videos achieve?",fRef:"Links to videos you like (optional)",fSend:"Send briefing",
 dT:"Done! Send us this message:",go:"Send by email",copy:"Copy message",copied:"Copied",need:"Please fill in name and email.",
 foot:"Short videos that sell. Serving clients in Brazil and worldwide.",msgH:"Hi! I'd like to start with: {b}."}};
-const hv=document.querySelector('#heroV');
+const vids=[...document.querySelectorAll("#track video")],segs=[...document.querySelectorAll("#segs b")];
 const CLIPS=[
- {src:"hero.mp4",pt:{k:["O","segredo","da","pele","que","brilha"],d:"O sérum que virou rotina. Link na bio."},en:{k:["The","secret","to","skin","that","glows"],d:"The serum that became a ritual. Link in bio."}},
- {src:"cafe.mp4",pt:{k:["Seu","café","gelado","nunca","mais","será","igual"],d:"Cold brew artesanal, pronto para beber."},en:{k:["Your","iced","coffee","will","never","be","the","same"],d:"Craft cold brew, ready to drink."}},
- {src:"tenis.mp4",pt:{k:["Leve","como","se","não","existisse"],d:"Novo drop. Estoque limitado."},en:{k:["So","light","it","barely","exists"],d:"New drop. Limited stock."}}];
+ {pt:{k:["O","segredo","da","pele","que","brilha"],d:"O sérum que virou rotina. Link na bio."},en:{k:["The","secret","to","skin","that","glows"],d:"The serum that became a ritual. Link in bio."}},
+ {pt:{k:["Seu","café","gelado","nunca","mais","será","igual"],d:"Cold brew artesanal, pronto para beber."},en:{k:["Your","iced","coffee","will","never","be","the","same"],d:"Craft cold brew, ready to drink."}},
+ {pt:{k:["Leve","como","se","não","existisse"],d:"Novo drop. Estoque limitado."},en:{k:["So","light","it","barely","exists"],d:"New drop. Limited stock."}}];
 let ci=0;
 function showClip(){const c=CLIPS[ci][L];document.querySelector("#kara").replaceChildren(...c.k.flatMap((w,i)=>[el("span",i===1?"on":null,w)," "]));ki=1;document.querySelector("#desc").textContent=c.d}
-function restartProg(){const b=document.querySelector("#progI");if(hv.duration>0)b.style.animationDuration=hv.duration+"s";b.style.animationName="none";void b.offsetWidth;b.style.animationName=""}
-function nextClip(){ci=(ci+1)%CLIPS.length;hv.src=CLIPS[ci].src;hv.play().catch(()=>{});showClip()}
-hv.addEventListener("ended",nextClip);
-hv.addEventListener("playing",restartProg,{once:false});
-hv.addEventListener("error",()=>{if(ci!==0){ci=CLIPS.length-1;nextClip()}else{hv.loop=true;hv.remove()}});
-CLIPS.slice(1).forEach(c=>{const l=document.createElement("link");l.rel="preload";l.as="video";l.href=c.src;document.head.append(l)});
+function go(n){
+  if(n===ci||vids[n].dataset.bad)return;
+  const o=vids[ci],i=vids[n];
+  i.style.transition="none";i.style.transform="translateX(100%)";void i.offsetWidth;i.style.transition="";
+  try{i.currentTime=0}catch(e){}
+  i.play().catch(()=>{});
+  i.style.transform="translateX(0)";o.style.transform="translateX(-100%)";
+  setTimeout(()=>{if(vids[ci]!==o)o.pause()},500);
+  ci=n;showClip();
+}
+function nextIdx(){for(let k=1;k<=vids.length;k++){const n=(ci+k)%vids.length;if(!vids[n].dataset.bad)return n}return ci}
+vids.forEach((v,i)=>{
+  v.addEventListener("ended",()=>{if(i!==ci)return;const n=nextIdx();if(n===ci){v.currentTime=0;v.play().catch(()=>{})}else go(n)});
+  v.addEventListener("error",()=>{v.dataset.bad="1";if(i===ci)go(nextIdx())});
+});
+document.querySelector("#track").addEventListener("click",()=>go(nextIdx()));
+(function tick(){const v=vids[ci],f=v.duration>0?Math.min(1,v.currentTime/v.duration):0;segs.forEach((b,i)=>{b.style.transform="scaleX("+(i<ci?1:i>ci?0:f)+")"});requestAnimationFrame(tick)})();
 let L="pt",ki=1;
 if(!matchMedia("(prefers-reduced-motion:reduce)").matches)setInterval(()=>{const w=document.querySelectorAll("#kara span");if(!w.length)return;ki=(ki+1)%w.length;w.forEach((x,i)=>x.classList.toggle("on",i===ki))},420);
 const $=s=>document.querySelector(s);
