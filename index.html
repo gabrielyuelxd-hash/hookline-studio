@@ -7,27 +7,21 @@
 <meta name="claude:search" content="Bilingual landing page (Portuguese and English) for Hookline Studio, a short-form video editing studio. Visitors see a phone playing sample commercials, the anatomy of a 30-second video drawn as an editing timeline, the 4-step process, the launch trial offer and monthly plans for Reels and TikTok videos, the FAQ and a briefing form.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Inter+Tight:wght@600;700&display=swap" rel="stylesheet">
 <style>
 /* IDEA the page is built like an editing timeline: the headline is a caption with a highlighted word,
    the "what you get" section is a real 30-second timeline with tracks, sections are divided by hard rules.
    LAYOUT huge caption-style title left, phone on a viewfinder block right; rows and rules instead of cards.
-   One visual world per palette (single theme by choice); palette chosen with data-pal on <html>. */
-:root{color-scheme:light;
---bg:#f6f5f0;--tint:#ecebe3;--card:#ffffff;--ink:#0e0e0e;--soft:#57564f;--line:rgba(14,14,14,.14);--rule:#0e0e0e;
---accent:#ffd92e;--onacc:#0e0e0e;--deep:#0e0e0e;--ondeep:#f6f5f0;--softdeep:#b3b1a8;--mark:#0e0e0e;--hl2:#ff4f8b;
---display:"Bricolage Grotesque","Arial Narrow",system-ui,sans-serif;--body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"DM Mono",ui-monospace,Menlo,monospace}
-:root[data-pal=b]{color-scheme:dark;
+   One visual world, single dark theme by choice: near-black, bone text, one orange accent. */
+:root{color-scheme:dark;
 --bg:#0d0d0f;--tint:#141417;--card:#19191d;--ink:#f3f0e8;--soft:#a5a299;--line:rgba(243,240,232,.14);--rule:rgba(243,240,232,.38);
---accent:#ff5b35;--onacc:#0d0d0f;--deep:#f3f0e8;--ondeep:#0d0d0f;--softdeep:#5b5850;--mark:#ff5b35;--hl2:#ffd27a}
-:root[data-pal=c]{color-scheme:light;
---bg:#f1f5ea;--tint:#e3ecd6;--card:#fbfdf6;--ink:#0f261c;--soft:#4c6155;--line:rgba(15,38,28,.16);--rule:#0f261c;
---accent:#c4f23a;--onacc:#0f261c;--deep:#0f261c;--ondeep:#f1f5ea;--softdeep:#a7b9a8;--mark:#0f261c;--hl2:#ff7a3d}
+--accent:#ff5b35;--onacc:#0d0d0f;--deep:#f3f0e8;--ondeep:#0d0d0f;--softdeep:#5b5850;--mark:#ff5b35;--hl2:#ffd27a;
+--display:"Inter Tight",Inter,"Helvetica Neue",Arial,sans-serif;--body:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"DM Mono",ui-monospace,Menlo,monospace}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--body);overflow-x:clip}
-h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.03em;line-height:1;margin:0;text-wrap:balance}
-h1{font-size:clamp(40px,6vw,80px);line-height:.94;letter-spacing:-.04em}
+h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.035em;line-height:1.02;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,6vw,80px);line-height:.98;letter-spacing:-.045em}
 h2{font-size:clamp(34px,4.8vw,64px)}
 h3{font-size:22px;letter-spacing:-.02em;line-height:1.1}
 p{margin:0}
@@ -60,12 +54,13 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px)}
 .hero{padding-top:clamp(32px,4.5vw,64px);padding-bottom:clamp(40px,5vw,72px)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(24px,4vw,56px);align-items:center}
 h1 em{font-style:normal;display:inline-block;background:var(--accent);color:var(--onacc);padding:.02em .16em .08em;border-radius:.14em;transform:rotate(-1.6deg);margin-top:.08em}
-.hero .sub{margin:26px 0 30px}
-.cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero .sub{margin:28px 0 34px;max-width:27em;font-size:clamp(18px,1.7vw,22px)}
+.cta{display:flex;gap:12px 26px;flex-wrap:wrap;align-items:center}
+.more{font-weight:600;text-underline-offset:5px;text-decoration-thickness:1.5px}
 .facts{display:flex;flex-wrap:wrap;margin-top:40px;border-top:1.5px solid var(--rule)}
 .facts div{padding:14px 28px 0 0;margin-right:28px;border-right:1.5px solid var(--line);font:500 13px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--soft)}
 .facts div:last-child{border:0;margin:0}
-.facts b{display:block;font:800 34px/1.1 var(--display);letter-spacing:-.03em;color:var(--ink);text-transform:none}
+.facts b{display:block;font:700 34px/1.1 var(--display);letter-spacing:-.03em;color:var(--ink);text-transform:none}
 .pic{position:relative;display:grid;justify-items:center;gap:14px;padding:34px 0 10px;isolation:isolate}
 .stage{position:absolute;z-index:-1;top:0;bottom:38px;left:50%;transform:translateX(-50%);width:min(88%,420px);border-radius:36px;background:var(--accent)}
 .stage i{position:absolute;width:26px;height:26px;border:2.5px solid var(--onacc)}
@@ -89,7 +84,7 @@ h1 em{font-style:normal;display:inline-block;background:var(--accent);color:var(
 .status svg{height:11px;width:auto}
 .side{position:absolute;right:5%;bottom:17%;display:grid;gap:16px;justify-items:center}
 .side svg{width:26px;height:26px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}
-.kara{position:absolute;left:8%;right:8%;top:57%;margin:0;text-align:center;font:800 clamp(15px,1.7vw,19px)/1.25 var(--display);text-transform:uppercase;text-shadow:0 2px 6px rgba(0,0,0,.55)}
+.kara{position:absolute;left:8%;right:8%;top:57%;margin:0;text-align:center;font:700 clamp(15px,1.7vw,19px)/1.25 var(--display);text-transform:uppercase;text-shadow:0 2px 6px rgba(0,0,0,.55)}
 .kara span{display:inline-block;padding:1px 5px;border-radius:6px;transition:background .15s,transform .15s}
 .kara span.on{background:var(--accent);color:var(--onacc);transform:scale(1.06) rotate(-2deg);text-shadow:none}
 .meta{position:absolute;left:6%;right:20%;bottom:6.5%;font-size:12px;line-height:1.35}
@@ -112,48 +107,44 @@ h1 em{font-style:normal;display:inline-block;background:var(--accent);color:var(
 .chip.c3{left:0;bottom:27%;animation-delay:-4s}
 @keyframes float{50%{transform:translateY(-7px)}}
 .pic small{color:var(--soft);font:400 12px var(--mono)}
-/* ticker */
-.ticker{background:var(--deep);color:var(--ondeep);overflow:hidden;padding:18px 0;border-block:1.5px solid var(--rule)}
-.ticker div{display:flex;gap:44px;width:max-content;animation:tick 36s linear infinite;font:800 clamp(26px,3.6vw,46px)/1 var(--display);letter-spacing:-.03em;text-transform:uppercase;white-space:nowrap}
-.ticker span{display:flex;align-items:center;gap:44px}
-.ticker span::after{content:"";width:.42em;height:.42em;border-radius:50%;background:var(--accent)}
-.ticker span:nth-child(even){color:transparent;-webkit-text-stroke:1.5px var(--ondeep)}
-@keyframes tick{to{transform:translateX(-50%)}}
-/* anatomy timeline */
-.tl{margin-top:40px;border:1.5px solid var(--rule);border-radius:22px;background:var(--card);overflow-x:auto}
-.tl-in{position:relative;min-width:880px;padding:18px 18px 20px;display:grid;gap:8px}
-.trow{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:center}
-.tlab{font:500 11.5px var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--soft)}
-.lane{height:40px;border-radius:9px;background:var(--tint);display:flex;gap:3px;padding:3px;overflow:hidden}
+/* platforms */
+.plat{border-block:1.5px solid var(--line);padding:26px max(5vw,16px)}
+.plat .wrap{display:flex;justify-content:center}
+.plat p{font:500 13px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--soft)}
+.plat ul{list-style:none;margin:0;padding:0;display:flex;gap:18px clamp(32px,8vw,120px);flex-wrap:wrap;align-items:center;justify-content:center}
+.plat li{display:flex;align-items:center;gap:12px;font:600 clamp(18px,1.8vw,22px) var(--display);letter-spacing:-.02em}
+.plat svg{width:30px;height:30px;flex:none}
+/* anatomy: a 30-second timeline with three tracks, then the five beats as a legend */
+.tl{margin-top:44px;border:1.5px solid var(--rule);border-radius:22px;background:var(--card);overflow-x:auto}
+.tl-in{position:relative;min-width:820px;padding:22px 22px 24px;display:grid;gap:12px}
+.trow{display:grid;grid-template-columns:104px minmax(0,1fr);gap:14px;align-items:center}
+.tlab{font:600 15px var(--body);color:var(--ink)}
+.lane{height:30px;border-radius:9px;background:var(--tint);display:flex;gap:4px;padding:4px;overflow:hidden}
 .g5{display:grid;grid-template-columns:3fr 5fr 12fr 7fr 3fr}
-.ruler{background:none;height:22px;padding:0 3px;border-radius:0;border-bottom:1.5px solid var(--line);overflow:visible;position:relative}
-.ruler span{font:500 11.5px var(--mono);color:var(--soft);border-left:1.5px solid var(--line);padding-left:5px}
-.ruler::after{content:"30s";position:absolute;right:3px;top:0;font:500 11.5px var(--mono);color:var(--soft)}
-.clip{border-radius:7px;background:var(--ink);color:var(--bg);font:600 13px/34px var(--body);padding:0 9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.clip.k{background:var(--accent);color:var(--onacc);box-shadow:inset 0 0 0 1.5px var(--onacc)}
-.clip.h{background:var(--hl2);color:#0e0e0e}
-.cuts i{border-radius:5px;background:color-mix(in srgb,var(--ink) 78%,var(--bg));flex:1 1 0}
-.cuts i:nth-child(3n){background:color-mix(in srgb,var(--ink) 48%,var(--bg))}
-.caps i{border-radius:99px;background:var(--accent);box-shadow:inset 0 0 0 1.5px var(--onacc);flex:1 1 0;margin:6px 0}
-.caps i:nth-child(4n+2){background:var(--card)}
-.wave{align-items:center;gap:2px;padding:3px 8px}
-.wave i{flex:1;border-radius:2px;background:var(--hl2)}
-.extras{background:repeating-linear-gradient(135deg,var(--tint) 0 8px,transparent 8px 16px)}
-.ph{position:absolute;top:12px;bottom:14px;left:129px;width:2px;background:var(--hl2);animation:ph 10s linear infinite;pointer-events:none}
+.ruler{background:none;height:20px;padding:0 4px;border-radius:0;overflow:visible;position:relative}
+.ruler span{font:500 12px var(--mono);color:var(--soft)}
+.ruler::after{content:"30s";position:absolute;right:4px;top:0;font:500 12px var(--mono);color:var(--soft)}
+.lane.script{height:60px;background:none;padding:0}
+.clip{border-radius:9px;background:var(--tint);box-shadow:inset 0 0 0 1.5px var(--rule);color:var(--ink);font:700 15px var(--display);letter-spacing:-.01em;padding:0 10px;display:flex;align-items:center;white-space:nowrap;overflow:hidden}
+.clip.k{background:var(--accent);color:var(--onacc);box-shadow:none}
+.caps i{border-radius:99px;background:color-mix(in srgb,var(--ink) 55%,var(--card));flex:1 1 0;margin:5px 0}
+.wave{align-items:center;gap:2px;padding:4px 8px}
+.wave i{flex:1;border-radius:2px;background:color-mix(in srgb,var(--ink) 55%,var(--card))}
+.ph{position:absolute;top:18px;bottom:20px;left:140px;width:2px;background:var(--hl2);animation:ph 12s linear infinite;pointer-events:none}
 .ph::before{content:"";position:absolute;top:-2px;left:-6px;border:7px solid transparent;border-top:9px solid var(--hl2)}
-@keyframes ph{to{left:calc(100% - 22px)}}
-.beats{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px}
+@keyframes ph{to{left:calc(100% - 26px)}}
+.beats{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px}
 .beats li{border-top:3px solid var(--rule);padding-top:14px;display:grid;gap:6px;align-content:start}
-.beats li:first-child{border-color:var(--hl2)}
+.beats li:first-child{border-color:var(--accent)}
 .beats time{font:500 13px var(--mono);color:var(--soft)}
+.beats h3{font-size:22px}
 .beats p{color:var(--soft);font-size:15.5px;line-height:1.5}
-.gets{list-style:none;padding:0;margin:36px 0 0;display:flex;flex-wrap:wrap;gap:8px}
-.gets li{border:1.5px solid var(--line);border-radius:99px;padding:7px 14px;font-size:15px;font-weight:500;display:flex;align-items:center;gap:8px}
-.gets li::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--hl2);flex:none}
+.gets{margin-top:26px;color:var(--soft);font-size:17px;max-width:60em}
+.gets b{color:var(--ink);font-weight:600}
 /* process */
 .proc{list-style:none;padding:0;margin:40px 0 0;border-bottom:1.5px solid var(--rule)}
 .proc li{display:grid;grid-template-columns:minmax(72px,.16fr) minmax(0,1fr) auto;gap:8px 28px;align-items:center;padding:26px 0;border-top:1.5px solid var(--rule)}
-.proc .n{font:800 clamp(44px,6vw,76px)/.9 var(--display);letter-spacing:-.05em}
+.proc .n{font:700 clamp(44px,6vw,76px)/.9 var(--display);letter-spacing:-.05em}
 .proc h3{font-size:clamp(22px,2.4vw,30px);margin-bottom:6px}
 .proc p{color:var(--soft);max-width:44em}
 .tag{font:500 12.5px var(--mono);text-transform:uppercase;letter-spacing:.08em;border:1.5px solid var(--rule);border-radius:99px;padding:7px 13px;white-space:nowrap}
@@ -169,7 +160,7 @@ h1 em{font-style:normal;display:inline-block;background:var(--accent);color:var(
 .trial li::before{content:"✓ "}
 .trial .r{border-left:2px dashed var(--onacc);display:grid;gap:14px;justify-items:start;align-content:center}
 .trial .btn{background:var(--onacc);color:var(--accent);border-color:var(--onacc)}
-.price{font:800 clamp(44px,5vw,64px)/1 var(--display);letter-spacing:-.04em;white-space:nowrap;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.price{font:700 clamp(44px,5vw,64px)/1 var(--display);letter-spacing:-.04em;white-space:nowrap;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 .price s{font:500 20px var(--mono);letter-spacing:0;opacity:.7}
 .price small{font:500 15px var(--mono);letter-spacing:0;opacity:.7}
 .tiers{margin-top:16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1.5px solid var(--rule);border-radius:24px;overflow:hidden;background:var(--card)}
@@ -197,7 +188,7 @@ h1 em{font-style:normal;display:inline-block;background:var(--accent);color:var(
 .two{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,5vw,72px)}
 #faqs{border-bottom:1.5px solid var(--rule)}
 details{border-top:1.5px solid var(--rule);padding:18px 0}
-summary{cursor:pointer;font:800 clamp(18px,1.8vw,22px)/1.2 var(--display);letter-spacing:-.02em;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center}
+summary{cursor:pointer;font:700 clamp(18px,1.8vw,22px)/1.2 var(--display);letter-spacing:-.02em;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center}
 summary::-webkit-details-marker{display:none}
 summary::after{content:"+";font:500 24px var(--mono);transition:transform .2s;flex:none}
 details[open] summary::after{transform:rotate(45deg)}
@@ -212,18 +203,27 @@ form .btn{grid-column:1/-1}
 #done pre{white-space:pre-wrap;font:14px/1.5 var(--body);margin:8px 0 12px;max-height:220px;overflow:auto}
 #done .row{display:flex;gap:10px;flex-wrap:wrap}
 /* footer */
-footer{background:var(--deep);color:var(--ondeep);--mark:var(--accent);padding-bottom:28px!important}
-footer .top{display:flex;gap:16px 40px;justify-content:space-between;flex-wrap:wrap;align-items:end;font-size:18px}
-footer .top p:last-child{font:500 14px var(--mono)}
-footer .big{display:block;width:100%;height:auto;margin-top:clamp(28px,5vw,64px)}
-/* preview-only palette switch: remove before going live */
-.palsw{position:fixed;right:14px;bottom:14px;z-index:9;display:flex;align-items:center;gap:6px;background:#0e0e0e;color:#fff;border-radius:99px;padding:6px 6px 6px 14px;font:500 12px var(--mono);box-shadow:0 10px 30px -10px #000}
-.palsw button{width:30px;height:30px;border-radius:50%;border:2px solid #fff3;cursor:pointer;padding:0}
-.palsw button[aria-pressed=true]{border-color:#fff}
-@media(max-width:980px){.beats{grid-template-columns:repeat(2,minmax(0,1fr))}.tiers{grid-template-columns:minmax(0,1fr)}.tier{border-left:0;border-top:1.5px solid var(--rule)}.tier:first-child{border-top:0}.links{display:none}.lang{margin-left:auto}}
+footer{background:var(--tint);border-top:1.5px solid var(--line);padding-top:clamp(44px,5vw,72px)!important;padding-bottom:28px!important}
+.fgrid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.8fr) minmax(0,1.35fr) minmax(0,1fr);gap:36px 40px}
+.fbrand p{color:var(--soft);max-width:24em;margin-top:16px;font-size:16px}
+footer h4{font:500 12.5px var(--mono);text-transform:uppercase;letter-spacing:.09em;color:var(--soft);margin:6px 0 14px}
+.fcol{display:grid;gap:10px;align-content:start;justify-items:start}
+.fcol a,.fcol button{font:500 16px var(--body);color:var(--ink);text-decoration:none;background:none;border:0;padding:0;cursor:pointer;text-align:left;overflow-wrap:anywhere}
+.fcol a:hover,.fcol button:hover{color:var(--accent)}
+.fbot{margin-top:clamp(36px,5vw,64px);padding-top:22px;border-top:1.5px solid var(--line);display:flex;justify-content:space-between;gap:10px 32px;flex-wrap:wrap;color:var(--soft);font-size:13.5px}
+.fbot p:last-child{max-width:46em}
+dialog{border:1.5px solid var(--rule);border-radius:22px;background:var(--card);color:var(--ink);padding:0;width:min(640px,calc(100% - 32px));max-height:min(80vh,720px)}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+.dlg{padding:28px clamp(20px,4vw,36px) 32px;display:grid;gap:14px}
+.dlg header{display:flex;justify-content:space-between;align-items:start;gap:16px}
+.dlg h3{font-size:28px}
+.dlg p{color:var(--soft);font-size:16px}
+.dlg p b{color:var(--ink)}
+.dlg .x{background:none;border:1.5px solid var(--rule);color:var(--ink);border-radius:99px;width:40px;height:40px;font-size:18px;cursor:pointer;flex:none}
+@media(max-width:980px){.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.beats{grid-template-columns:repeat(2,minmax(0,1fr))}.tiers{grid-template-columns:minmax(0,1fr)}.tier{border-left:0;border-top:1.5px solid var(--rule)}.tier:first-child{border-top:0}.links{display:none}.lang{margin-left:auto}}
 @media(max-width:760px){.hero .wrap,.two,.who,.trial{grid-template-columns:minmax(0,1fr)}.trial .r{border-left:0;border-top:2px dashed var(--onacc)}.navcta{display:none}.phone{width:min(62%,270px)}.chip{font-size:11.5px;padding:7px 12px 7px 9px}.proc li{grid-template-columns:56px minmax(0,1fr)}.proc .tag{grid-column:2;justify-self:start}.logo svg{height:38px}.facts div{padding-right:18px;margin-right:18px}}
-@media(max-width:520px){.beats{grid-template-columns:minmax(0,1fr)}form{grid-template-columns:minmax(0,1fr)}.trial>div{padding:22px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.chip,.ticker div,.ph{animation:none}.kara span,.btn{transition:none}}
+@media(max-width:520px){.beats{grid-template-columns:minmax(0,1fr)}.fgrid{grid-template-columns:minmax(0,1fr)!important}form{grid-template-columns:minmax(0,1fr)}.trial>div{padding:22px}}
+@media(prefers-reduced-motion:reduce){.ph{animation:none}html{scroll-behavior:auto}.kara span,.btn{transition:none}}
 </style>
 </head>
 <body>
@@ -237,14 +237,12 @@ footer .big{display:block;width:100%;height:auto;margin-top:clamp(28px,5vw,64px)
 
 <header class="hero band" id="top"><div class="wrap">
   <div>
-    <p class="eyebrow" data-i="eye"></p>
     <h1><span data-i="h1a"></span> <em data-i="h1b"></em></h1>
     <p class="sub" data-i="lead"></p>
-    <div class="cta"><a class="btn main" href="#briefing" data-i="cta1" data-plan="teste"></a><a class="btn ghost" href="#planos" data-i="cta2"></a></div>
-    <div class="facts"><div><b>72h</b><span data-i="f1"></span></div><div><b>2</b><span data-i="f2"></span></div><div><b>9:16</b><span data-i="f3"></span></div></div>
+    <div class="cta"><a class="btn main" href="#briefing" data-i="cta1" data-plan="teste"></a><a class="more" href="#planos" data-i="cta2"></a></div>
   </div>
   <div class="pic">
-    <div class="stage" aria-hidden="true"><i></i><i></i><i></i><i></i><span>9:16 · 1080 × 1920</span></div>
+    <div class="stage" aria-hidden="true"></div>
     <div class="phone"><b class="l1"></b><b class="l2"></b><b class="l3"></b><b class="r1"></b>
       <div class="screen">
         <div class="track" id="track" aria-label="Demo product commercials"><video class="cur" src="hero.mp4" autoplay muted playsinline preload="auto"></video><video src="pessoa.mp4" muted playsinline preload="auto"></video><video src="tenis.mp4" muted playsinline preload="auto"></video></div>
@@ -263,14 +261,16 @@ footer .big{display:block;width:100%;height:auto;margin-top:clamp(28px,5vw,64px)
         <div class="glare"></div>
       </div>
     </div>
-    <div class="chip c1"><svg viewBox="177 428 377 332" aria-hidden="true"><use href="#mk" x="177" y="428" width="377" height="332"/></svg><span data-i="c1"></span></div>
-    <div class="chip c2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 14h5M15 14h2M7 10h2M12 10h5"/></svg><span data-i="c2"></span></div>
-    <div class="chip c3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-i="c3"></span></div>
-    <small data-i="demo"></small>
   </div>
 </div></header>
 
-<div class="ticker" aria-hidden="true"><div id="ticker"></div></div>
+<div class="plat"><div class="wrap">
+  <ul>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.4"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor" stroke="none"/></svg>Instagram Reels</li>
+    <li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>TikTok</li>
+    <li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.930.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.930 24 12 24 12s0-3.930-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>YouTube Shorts</li>
+  </ul>
+</div></div>
 
 <section class="band" id="anatomia"><div class="wrap">
   <p class="eyebrow" data-i="anaE"></p>
@@ -278,7 +278,7 @@ footer .big{display:block;width:100%;height:auto;margin-top:clamp(28px,5vw,64px)
   <div class="tl" tabindex="0" role="img" aria-labelledby="tlcap"><div class="tl-in" id="tl"></div></div>
   <span id="tlcap" hidden data-i="anaA"></span>
   <ol class="beats" id="beats"></ol>
-  <ul class="gets" id="gets"></ul>
+  <p class="gets"><b data-i="getsL"></b> <span data-i="getsT"></span></p>
 </div></section>
 
 <section class="band alt" id="como"><div class="wrap">
@@ -323,27 +323,27 @@ footer .big{display:block;width:100%;height:auto;margin-top:clamp(28px,5vw,64px)
 </div></section>
 
 <footer class="band"><div class="wrap">
-  <div class="top"><p data-i="foot"></p><p id="contact"></p></div>
-  <svg class="big" viewBox="157 408 1723 372" role="img" aria-label="Hookline Studio"><use href="#lk" x="157" y="408" width="1723" height="372"/></svg>
+  <div class="fgrid">
+    <div class="fbrand"><a class="logo" href="#top" aria-label="Hookline Studio"><svg viewBox="157 408 1723 372" role="img" aria-label="Hookline Studio"><use href="#lk" x="157" y="408" width="1723" height="372"/></svg></a><p data-i="foot"></p></div>
+    <div class="fcol"><h4 data-i="fNav"></h4><a href="#como" data-i="nav1"></a><a href="#planos" data-i="nav2"></a><a href="#faq" data-i="nav3"></a><a href="#briefing" data-i="brE"></a></div>
+    <div class="fcol"><h4 data-i="fCont"></h4><div class="fcol" id="contact"></div></div>
+    <div class="fcol"><h4 data-i="fLegal"></h4><button type="button" data-legal="terms"></button><button type="button" data-legal="refund"></button><button type="button" data-legal="privacy"></button></div>
+  </div>
+  <div class="fbot"><p>© <span id="yr">2026</span> Hookline Studio. <span data-i="rights"></span></p><p data-i="tm"></p></div>
 </div></footer>
-
-<!-- PREVIEW ONLY: palette switch. Remove this block (and the .palsw CSS and PAL script lines) once the colour is chosen. -->
-<div class="palsw" id="palsw" role="group" aria-label="Cores"><span>Cores</span><button type="button" data-p="a" style="background:#ffd92e" aria-label="A"></button><button type="button" data-p="b" style="background:#ff5b35" aria-label="B"></button><button type="button" data-p="c" style="background:#c4f23a" aria-label="C"></button></div>
+<dialog id="legal" aria-labelledby="lgT"><div class="dlg"><header><h3 id="lgT"></h3><button class="x" type="button" id="lgX" aria-label="Fechar / Close">✕</button></header><div class="dlg" id="lgB" style="padding:0"></div></div></dialog>
 
 <script>
 {
-const CFG={brand:"Hookline Studio",whatsapp:"",email:"contato.hooklinestudio@gmail.com",stripe:{}}; // whatsapp: 55DDDNUMERO ; stripe: {teste:"https://buy.stripe.com/...",start:"...",growth:"...",pro:"..."}
+const CFG={brand:"Hookline Studio",instagram:"hookline.studio.br",tiktok:"hookline.studio",email:"contato.hooklinestudio@gmail.com",stripe:{}}; // stripe: {teste:"https://buy.stripe.com/...",start:"...",growth:"...",pro:"..."}
 const T={
 pt:{nav1:"Como funciona",nav2:"Planos",nav3:"Dúvidas",
 eye:"Estúdio de vídeos curtos · Reels, TikTok e Shorts",
 h1a:"Você grava no celular. A gente transforma em",h1b:"vídeo que vende.",
-lead:"Roteiro e edição para marcas e especialistas, com atendimento altamente personalizado. Você recebe o vídeo pronto para postar, com gancho, legenda e ritmo pensados para prender e converter.",
+lead:"Roteiro e edição de Reels, TikTok e Shorts para marcas e especialistas. Primeira versão em até 72 horas úteis.",
 cta1:"Quero meu vídeo teste",cta2:"Ver planos",f1:"primeira versão",f2:"rodadas de ajuste",f3:"pronto para postar",demo:"Vídeos de demonstração criados pelo estúdio. Toque para ver o próximo.",handle:"@suamarca",follow:"Seguir",c1:"Gancho em 3 segundos",c2:"Legendas animadas",c3:"Pronto em 72h",
-tick:["Reels","TikTok","Shorts","Anúncios","YouTube","Lançamentos"],
-anaE:"O que vem em cada vídeo",anaT:"Anatomia de um vídeo que vende",anaS:"Cada segundo tem uma função. Veja como a gente monta um vídeo de 30 segundos.",anaA:"Linha do tempo de um vídeo de 30 segundos com cinco trilhas: roteiro, cortes, legenda, áudio e extras.",
-tr:["Roteiro","Cortes","Legenda","Áudio","Extras"],clips:["Gancho","Problema","Demonstração","Prova","CTA"],ex:["Cenas extras e acabamento de imagem","Capa"],
-beats:[["0–3s","Gancho","A frase ou imagem que faz a pessoa parar de rolar."],["3–8s","Problema","A dor que o seu cliente reconhece na hora."],["8–20s","Demonstração","Seu produto ou método resolvendo, com cortes rápidos."],["20–27s","Prova","Resultado, depoimento ou detalhe que dá confiança."],["27–30s","Chamada","O próximo passo: comprar, chamar ou seguir."]],
-gets:["Roteiro e estrutura pensados para vender","Cortes, ritmo e zooms de retenção","Legendas animadas no estilo da sua marca","Trilha e efeitos sonoros","Cenas extras e acabamento de imagem","Chamada para ação no final","Vertical 9:16, e quadrado se precisar","Capa para o feed"],
+platL:"Vídeos prontos para",
+anaE:"O que vem em cada vídeo",anaT:"Anatomia de um vídeo que vende",anaS:"Cada segundo tem uma função. É assim que a gente monta um vídeo de 30 segundos.",anaA:"Linha do tempo de um vídeo de 30 segundos: roteiro em cinco partes, legendas e trilha sonora.",tr:["Roteiro","Legendas","Trilha"],clips:["Gancho","Problema","Demonstração","Prova","CTA"],getsL:"Em todo vídeo:",getsT:"roteiro pensado para vender, cortes de retenção, legendas animadas, trilha e efeitos sonoros, capa para o feed e formato vertical 9:16.",beats:[["0–3s","Gancho","A frase ou imagem que faz a pessoa parar de rolar."],["3–8s","Problema","A dor que o seu cliente reconhece na hora."],["8–20s","Demonstração","Seu produto ou método resolvendo, com cortes rápidos."],["20–27s","Prova","Resultado, depoimento ou detalhe que dá confiança."],["27–30s","Chamada","O próximo passo: comprar, chamar ou seguir."]],
 howE:"Como funciona",howT:"Do seu celular para o feed em 4 passos",howS:"Você cuida do que só você sabe fazer: mostrar o seu produto. O resto é com a gente.",
 steps:[["Escolha o plano","Comece com um vídeo teste ou já vá para um pacote mensal.","2 minutos"],["Atendimento personalizado","A gente entende sua marca, seu público e seu objetivo e monta ganchos e roteiro sob medida. Você recebe um guia de gravação.","Sob medida"],["Grave e envie","Grave no celular seguindo o guia e suba os arquivos na sua pasta.","No seu celular"],["Receba e poste","Primeira versão em até 72 horas úteis, com 2 rodadas de ajuste.","72h úteis"]],
 planE:"Planos",planT:"Comece por um vídeo. Fique pelo resultado.",planS:"Preços em reais. Sem fidelidade: cancele quando quiser.",
@@ -356,18 +356,19 @@ faqE:"Dúvidas",faqT:"Dúvidas frequentes",faqS:"Não achou sua resposta? Mande 
 faq:[["Em quanto tempo recebo?","A primeira versão chega em até 72 horas úteis depois que você envia os arquivos. Cada ajuste leva até 24 horas úteis."],["Preciso de câmera profissional?","Não. Um celular recente, boa luz e o nosso guia de gravação bastam."],["Quantos ajustes posso pedir?","Duas rodadas por vídeo estão incluídas. Ajustes além disso são combinados antes."],["Os vídeos não usados acumulam?","Os vídeos do pacote valem para o mês contratado e podem passar para o mês seguinte uma vez."],["Como envio os arquivos?","Depois da contratação você recebe uma pasta só sua no Google Drive para subir os vídeos."],["Posso cancelar?","Sim, a qualquer momento, sem multa. O mês já pago continua valendo."],["De quem são os direitos dos vídeos?","Os vídeos finais são seus para usar onde quiser, inclusive em anúncios."]],
 brE:"Começar",brT:"Conte sobre o seu projeto",brS:"Preencha em 2 minutos. A gente responde com os próximos passos e o link de pagamento do plano escolhido.",
 fName:"Nome",fMail:"E-mail",fPhone:"WhatsApp",fBrand:"Marca ou @ do Instagram",fPlan:"Plano",fBiz:"O que você vende?",fGoal:"Qual o objetivo dos vídeos?",fRef:"Links de vídeos que você gosta (opcional)",fSend:"Enviar briefing",
-dT:"Pronto! Envie esta mensagem para a gente:",go:"Enviar pelo WhatsApp",copy:"Copiar mensagem",copied:"Copiado",need:"Preencha nome e e-mail.",
-foot:"Vídeos curtos que vendem. Atendimento no Brasil e no exterior.",msgH:"Olá! Quero começar com o plano: {b}."},
+dT:"Pronto! Envie esta mensagem para o nosso e-mail:",go:"Enviar por e-mail",copy:"Copiar mensagem",copied:"Copiado",need:"Preencha nome e e-mail.",
+foot:"Estúdio de vídeos curtos que vendem. Roteiro e edição de Reels, TikTok e Shorts, com atendimento no Brasil e no exterior.",
+fNav:"Navegação",fCont:"Contato",fLegal:"Legal",rights:"Todos os direitos reservados.",tm:"Instagram, TikTok e YouTube são marcas de seus respectivos donos. Os vídeos de exemplo desta página são demonstrações criadas pelo estúdio.",
+legal:{terms:["Termos de serviço",[["Serviço.","O Hookline Studio entrega roteiro e edição de vídeos curtos conforme o plano contratado."],["Prazos.","A primeira versão chega em até 72 horas úteis depois do envio dos arquivos. Cada rodada de ajuste leva até 24 horas úteis."],["Ajustes.","Cada vídeo inclui 2 rodadas de ajuste. Mudanças além disso são combinadas antes."],["Planos mensais.","O pagamento é antecipado e não há fidelidade. Você pode cancelar quando quiser e o mês já pago continua valendo. Vídeos não usados passam para o mês seguinte uma única vez."],["Direitos.","Depois do pagamento, os vídeos finais são seus para usar onde quiser, inclusive em anúncios. Você garante que tem direito de uso sobre o material que envia. Só mostramos seu vídeo no nosso portfólio com a sua autorização."],["Contato.","Dúvidas sobre estes termos: contato.hooklinestudio@gmail.com."]]],
+refund:["Reembolso e cancelamento",[["Vídeo teste.","Se você não gostar do resultado, peça o reembolso por e-mail em até 7 dias depois da entrega e devolvemos o valor integral."],["Planos mensais.","Cancele a qualquer momento, sem multa. A cobrança do mês seguinte deixa de acontecer e o mês já pago continua valendo até o fim."],["Como pedir.","Escreva para contato.hooklinestudio@gmail.com com o nome usado na compra."]]],
+privacy:["Política de privacidade",[["O que coletamos.","Nome, e-mail, WhatsApp, marca, respostas do briefing e os arquivos que você envia para edição."],["Para que usamos.","Para responder ao seu contato, produzir os vídeos e emitir a cobrança. Não vendemos seus dados."],["Com quem compartilhamos.","Apenas com os serviços necessários para atender você, como o processador de pagamentos (Stripe) e o armazenamento de arquivos (Google Drive)."],["Seus direitos.","Conforme a LGPD, você pode pedir acesso, correção ou exclusão dos seus dados a qualquer momento pelo e-mail contato.hooklinestudio@gmail.com."]]]},msgH:"Olá! Quero começar com o plano: {b}."},
 en:{nav1:"How it works",nav2:"Pricing",nav3:"FAQ",
 eye:"Short-form video studio · Reels, TikTok and Shorts",
 h1a:"You film it on your phone. We turn it into a",h1b:"video that sells.",
-lead:"Scripting and editing for brands and experts, with highly personalized service. You get a ready-to-post video with a hook, captions and pacing built to hold attention and convert.",
+lead:"Scripting and editing of Reels, TikTok and Shorts for brands and experts. First cut within 72 business hours.",
 cta1:"Get my trial video",cta2:"See pricing",f1:"first cut",f2:"revision rounds",f3:"ready to post",demo:"Demo videos made by the studio. Tap to see the next one.",handle:"@yourbrand",follow:"Follow",c1:"Hook in 3 seconds",c2:"Animated captions",c3:"Ready in 72h",
-tick:["Reels","TikTok","Shorts","Ads","YouTube","Launches"],
-anaE:"What every video includes",anaT:"Anatomy of a video that sells",anaS:"Every second has a job. Here is how we build a 30-second video.",anaA:"Timeline of a 30-second video with five tracks: script, cuts, captions, audio and extras.",
-tr:["Script","Cuts","Captions","Audio","Extras"],clips:["Hook","Problem","Demo","Proof","CTA"],ex:["Extra scenes and image polish","Cover"],
-beats:[["0–3s","Hook","The line or image that stops the scroll."],["3–8s","Problem","The pain your customer recognizes right away."],["8–20s","Demo","Your product or method solving it, with fast cuts."],["20–27s","Proof","A result, a testimonial or a detail that builds trust."],["27–30s","Call to action","The next step: buy, message or follow."]],
-gets:["Script and structure built to sell","Cuts, pacing and retention zooms","Animated captions in your brand style","Music and sound effects","Extra scenes and image polish","A call to action at the end","Vertical 9:16, plus square if needed","A cover for your feed"],
+platL:"Videos ready for",
+anaE:"What every video includes",anaT:"Anatomy of a video that sells",anaS:"Every second has a job. Here is how we build a 30-second video.",anaA:"Timeline of a 30-second video: a script in five parts, captions and music.",tr:["Script","Captions","Music"],clips:["Hook","Problem","Demo","Proof","CTA"],getsL:"In every video:",getsT:"a script built to sell, retention cuts, animated captions, music and sound effects, a feed cover and vertical 9:16 format.",beats:[["0–3s","Hook","The line or image that stops the scroll."],["3–8s","Problem","The pain your customer recognizes right away."],["8–20s","Demo","Your product or method solving it, with fast cuts."],["20–27s","Proof","A result, a testimonial or a detail that builds trust."],["27–30s","Call to action","The next step: buy, message or follow."]],
 howE:"How it works",howT:"From your phone to the feed in 4 steps",howS:"You do what only you can do: show your product. We handle the rest.",
 steps:[["Pick a plan","Start with a trial video or go straight to a monthly package.","2 minutes"],["Personal service","We get to know your brand, audience and goal and build custom hooks and scripts. You get a filming guide.","Tailored"],["Film and upload","Shoot on your phone following the guide and upload to your folder.","On your phone"],["Get it and post","First cut within 72 business hours, with 2 revision rounds.","72 business hours"]],
 planE:"Pricing",planT:"Start with one video. Stay for the results.",planS:"Prices in US dollars. No contract: cancel anytime.",
@@ -381,7 +382,11 @@ faq:[["How fast will I get it?","The first cut arrives within 72 business hours 
 brE:"Get started",brT:"Tell us about your project",brS:"It takes 2 minutes. We'll reply with next steps and the payment link for your plan.",
 fName:"Name",fMail:"Email",fPhone:"WhatsApp or phone",fBrand:"Brand or Instagram handle",fPlan:"Plan",fBiz:"What do you sell?",fGoal:"What should the videos achieve?",fRef:"Links to videos you like (optional)",fSend:"Send briefing",
 dT:"Done! Send us this message:",go:"Send by email",copy:"Copy message",copied:"Copied",need:"Please fill in name and email.",
-foot:"Short videos that sell. Serving clients in Brazil and worldwide.",msgH:"Hi! I'd like to start with: {b}."}};
+foot:"A studio for short videos that sell. Scripting and editing of Reels, TikTok and Shorts, for clients in Brazil and worldwide.",
+fNav:"Navigation",fCont:"Contact",fLegal:"Legal",rights:"All rights reserved.",tm:"Instagram, TikTok and YouTube are trademarks of their respective owners. The sample videos on this page are demos made by the studio.",
+legal:{terms:["Terms of service",[["Service.","Hookline Studio delivers scripting and editing of short videos according to the plan you choose."],["Timing.","The first cut arrives within 72 business hours after you upload your files. Each revision round takes up to 24 business hours."],["Revisions.","Each video includes 2 revision rounds. Anything beyond that is agreed upfront."],["Monthly plans.","Plans are paid in advance with no contract. You can cancel anytime and the month you paid for stays active. Unused videos roll over to the next month once."],["Rights.","After payment, the final videos are yours to use anywhere, including in ads. You confirm you have the right to use the footage you send. We only show your video in our portfolio with your permission."],["Contact.","Questions about these terms: contato.hooklinestudio@gmail.com."]]],
+refund:["Refunds and cancellation",[["Trial video.","If you are not happy with the result, ask for a refund by email within 7 days of delivery and we return the full amount."],["Monthly plans.","Cancel anytime with no fee. You will not be charged for the next month and the month you paid for stays active until it ends."],["How to ask.","Write to contato.hooklinestudio@gmail.com with the name used at purchase."]]],
+privacy:["Privacy policy",[["What we collect.","Name, email, WhatsApp or phone, brand, briefing answers and the files you send for editing."],["How we use it.","To reply to you, produce your videos and bill you. We do not sell your data."],["Who we share it with.","Only the services needed to serve you, such as the payment processor (Stripe) and file storage (Google Drive)."],["Your rights.","You can ask to access, correct or delete your data at any time at contato.hooklinestudio@gmail.com."]]]},msgH:"Hi! I'd like to start with: {b}."}};
 const $=s=>document.querySelector(s);
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 let L="pt",ki=1,ci=0;
@@ -409,16 +414,14 @@ vids.forEach((v,i)=>{
 $("#track").addEventListener("click",()=>go(nextIdx()));
 (function tick(){const v=vids[ci],f=v.duration>0?Math.min(1,v.currentTime/v.duration):0;segs.forEach((b,i)=>{b.style.transform="scaleX("+(i<ci?1:i>ci?0:f)+")"});requestAnimationFrame(tick)})();
 if(!matchMedia("(prefers-reduced-motion:reduce)").matches)setInterval(()=>{const w=document.querySelectorAll("#kara span");if(!w.length)return;ki=(ki+1)%w.length;w.forEach((x,i)=>x.classList.toggle("on",i===ki))},420);
-const CUTS=[3,2,4,2,3,5,2,3,2,4,3,2,5,3,2,4,2,3,4,2,3,2],CAPS=[4,3,5,2,4,6,3,4,2,5,3,4,5,2,4,3];
+const CAPS=[4,3,5,2,4,6,3,4,2,5,3,4,5,2,4,3];
 function timeline(d){
   const row=(label,lane)=>{const r=el("div","trow");r.append(el("span","tlab",label),lane);return r};
   const ru=el("div","lane g5 ruler");["0s","3s","8s","20s","27s"].forEach(t=>ru.append(el("span",null,t)));
-  const sc=el("div","lane g5");d.clips.forEach((c,i)=>sc.append(el("span","clip"+(i===0?" k":i===4?" h":""),c)));
-  const cu=el("div","lane cuts");CUTS.forEach(w=>{const s=el("i");s.style.flexGrow=w;cu.append(s)});
-  const ca=el("div","lane caps");CAPS.forEach(w=>{const s=el("i");s.style.flexGrow=w;ca.append(s)});
-  const au=el("div","lane wave");for(let i=0;i<110;i++){const s=el("i");s.style.height=Math.round(18+78*Math.abs(Math.sin(i*.71)*Math.cos(i*.19)))+"%";au.append(s)}
-  const ex=el("div","lane g5 extras");ex.append(el("span"),el("span"),el("span","clip",d.ex[0]),el("span"),el("span","clip k",d.ex[1]));
-  $("#tl").replaceChildren(row("",ru),row(d.tr[0],sc),row(d.tr[1],cu),row(d.tr[2],ca),row(d.tr[3],au),row(d.tr[4],ex),el("div","ph"));
+  const sc=el("div","lane g5 script");d.clips.forEach((c,i)=>sc.append(el("span","clip"+(i===0?" k":""),c)));
+  const ca=el("div","lane caps");CAPS.forEach(w=>{const x=el("i");x.style.flexGrow=w;ca.append(x)});
+  const au=el("div","lane wave");for(let i=0;i<110;i++){const x=el("i");x.style.height=Math.round(18+78*Math.abs(Math.sin(i*.71)*Math.cos(i*.19)))+"%";au.append(x)}
+  $("#tl").replaceChildren(row("",ru),row(d.tr[0],sc),row(d.tr[1],ca),row(d.tr[2],au),el("div","ph"));
   $("#beats").replaceChildren(...d.beats.map(b=>{const li=el("li");li.append(el("time",null,b[0]),el("h3",null,b[1]),el("p",null,b[2]));return li}));
 }
 function render(){
@@ -426,9 +429,7 @@ function render(){
   document.documentElement.lang=L==="pt"?"pt-BR":"en";
   document.querySelectorAll("[data-i]").forEach(n=>{if(d[n.dataset.i]!=null)n.textContent=d[n.dataset.i]});
   $("#lpt").setAttribute("aria-pressed",L==="pt");$("#len").setAttribute("aria-pressed",L==="en");
-  const tk=[...d.tick,...d.tick,...d.tick,...d.tick];$("#ticker").replaceChildren(...tk.map(t=>el("span",null,t)));
   timeline(d);
-  $("#gets").replaceChildren(...d.gets.map(g=>el("li",null,g)));
   $("#steps").replaceChildren(...d.steps.map((s,i)=>{const b=el("li"),c=el("div");c.append(el("h3",null,s[0]),el("p",null,s[1]));b.append(el("span","n","0"+(i+1)),c,el("span","tag",s[2]));return b}));
   const link=(p,cls)=>{const a=el("a",cls,p[5]);const pay=CFG.stripe[p[0]];a.href=pay||"#briefing";if(pay){a.target="_blank";a.rel="noopener"}else a.dataset.plan=p[0];return a};
   const price=p=>{const pr=el("div","price");pr.append(p[2]);if(p[6])pr.append(el("s",null,p[6]));if(p[3])pr.append(el("small",null,p[3]));return pr};
@@ -442,7 +443,9 @@ function render(){
   $("#faqs").replaceChildren(...d.faq.map(f=>{const x=el("details");x.append(el("summary",null,f[0]),el("p",null,f[1]));return x}));
   const sel=$("#fPlan"),cur=sel.value||"teste";sel.replaceChildren(...d.plans.map(p=>{const o=el("option",null,p[1]+" ("+p[2]+(p[3]||"")+")");o.value=p[0];return o}));sel.value=cur;
   $("#go").textContent=d.go;$("#copy").textContent=d.copy;
-  $("#contact").textContent=[CFG.email,CFG.whatsapp?"WhatsApp +"+CFG.whatsapp:""].filter(Boolean).join(" · ");
+  {const c=[];if(CFG.email){const a=el("a",null,CFG.email);a.href="mailto:"+CFG.email;c.push(a)}[["Instagram","https://www.instagram.com/",CFG.instagram],["TikTok","https://www.tiktok.com/@",CFG.tiktok]].forEach(x=>{if(!x[2])return;const a=el("a",null,x[0]+" @"+x[2]);a.href=x[1]+x[2];a.target="_blank";a.rel="noopener";c.push(a)});$("#contact").replaceChildren(...c)}
+  document.querySelectorAll("[data-legal]").forEach(b=>b.textContent=d.legal[b.dataset.legal][0]);
+  $("#yr").textContent=new Date().getFullYear();
   showClip();
   $("#done").style.display="none";
 }
@@ -457,16 +460,14 @@ $("#form").addEventListener("submit",e=>{
   const lines=[d.msgH.replace("{b}",plan),"",d.fName+": "+v("fName"),d.fMail+": "+v("fMail"),d.fPhone+": "+v("fPhone"),d.fBrand+": "+v("fBrand"),d.fBiz+": "+v("fBiz"),d.fGoal+": "+v("fGoal"),d.fRef+": "+v("fRef")].filter(x=>!/: $/.test(x));
   const text=lines.join("\n");$("#msg").textContent=text;$("#done").style.display="block";
   const go=$("#go");
-  if(L==="pt"&&CFG.whatsapp){go.href="https://wa.me/"+CFG.whatsapp+"?text="+encodeURIComponent(text);go.style.display=""}
-  else if(L==="en"&&CFG.email){go.href="mailto:"+CFG.email+"?subject="+encodeURIComponent(CFG.brand+" briefing")+"&body="+encodeURIComponent(text);go.style.display=""}
+  if(CFG.email){go.href="mailto:"+CFG.email+"?subject="+encodeURIComponent(CFG.brand+" briefing")+"&body="+encodeURIComponent(text);go.style.display=""}
   else go.style.display="none";
 });
+document.addEventListener("click",e=>{const b=e.target.closest("[data-legal]");if(!b)return;const g=T[L].legal[b.dataset.legal];$("#lgT").textContent=g[0];$("#lgB").replaceChildren(...g[1].map(x=>{const p=el("p");p.append(el("b",null,x[0]+" "),x[1]);return p}));$("#legal").showModal()});
+$("#lgX").addEventListener("click",()=>$("#legal").close());
+$("#legal").addEventListener("click",e=>{if(e.target===e.currentTarget)e.currentTarget.close()});
 function alertBox(t){$("#msg").textContent=t;$("#done").style.display="block";$("#go").style.display="none"}
 $("#copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("#msg").textContent);$("#copy").textContent=T[L].copied}catch(e){}});
-// PAL preview-only: palette switch
-function setPal(p){if(p==="a")delete document.documentElement.dataset.pal;else document.documentElement.dataset.pal=p;try{localStorage.setItem("hl-pal",p)}catch(e){}document.querySelectorAll("#palsw button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.p===p))}
-document.querySelectorAll("#palsw button").forEach(b=>b.addEventListener("click",()=>setPal(b.dataset.p)));
-{let p="a";try{p=localStorage.getItem("hl-pal")||"a"}catch(e){}setPal(p)}
 let start="",saved="";try{saved=localStorage.getItem("hl-lang")||""}catch(e){}
 if(location.hash==="#en"||location.hash==="#pt")start=location.hash.slice(1);
 else start=saved||(/^pt/i.test(navigator.language||"")?"pt":"en");
