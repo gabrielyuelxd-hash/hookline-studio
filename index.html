@@ -168,7 +168,7 @@ footer p{margin:0;opacity:.8}
     <div class="halo"></div>
     <div class="phone"><b class="l1"></b><b class="l2"></b><b class="l3"></b><b class="r1"></b>
       <div class="screen">
-        <div class="track" id="track" aria-label="Demo product commercials"><video class="cur" src="hero.mp4" autoplay muted playsinline preload="auto"></video><video src="cafe.mp4" muted playsinline preload="auto"></video><video src="tenis.mp4" muted playsinline preload="auto"></video></div>
+        <div class="track" id="track" aria-label="Demo product commercials"><video class="cur" src="hero.mp4" autoplay muted playsinline preload="auto"></video><video src="relogio.mp4" muted playsinline preload="auto"></video><video src="tenis.mp4" muted playsinline preload="auto"></video></div>
         <div class="shade"></div>
         <div class="segs" id="segs"><i><b></b></i><i><b></b></i><i><b></b></i></div>
         <div class="island"><i></i></div>
@@ -290,7 +290,7 @@ foot:"Short videos that sell. Serving clients in Brazil and worldwide.",msgH:"Hi
 const vids=[...document.querySelectorAll("#track video")],segs=[...document.querySelectorAll("#segs b")];
 const CLIPS=[
  {pt:{k:["O","segredo","da","pele","que","brilha"],d:"O sérum que virou rotina. Link na bio."},en:{k:["The","secret","to","skin","that","glows"],d:"The serum that became a ritual. Link in bio."}},
- {pt:{k:["Seu","café","gelado","nunca","mais","será","igual"],d:"Cold brew artesanal, pronto para beber."},en:{k:["Your","iced","coffee","will","never","be","the","same"],d:"Craft cold brew, ready to drink."}},
+ {pt:{k:["Cada","segundo","no","seu","pulso","conta"],d:"Design atemporal. Edição limitada."},en:{k:["Every","second","on","your","wrist","counts"],d:"Timeless design. Limited edition."}},
  {pt:{k:["Leve","como","se","não","existisse"],d:"Novo drop. Estoque limitado."},en:{k:["So","light","it","barely","exists"],d:"New drop. Limited stock."}}];
 let ci=0;
 function showClip(){const c=CLIPS[ci][L];document.querySelector("#kara").replaceChildren(...c.k.flatMap((w,i)=>[el("span",i===1?"on":null,w)," "]));ki=1;document.querySelector("#desc").textContent=c.d}
