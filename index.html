@@ -199,6 +199,11 @@ label.full{grid-column:1/-1}
 input,select,textarea{font:16px var(--body);padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px;text-transform:none;letter-spacing:0}
 textarea{min-height:96px;resize:vertical}
 form .btn{grid-column:1/-1}
+#sent{background:var(--card);border:1.5px solid var(--accent);border-radius:24px;padding:clamp(28px,4vw,48px);display:grid;gap:14px;justify-items:start;align-content:center;min-height:320px}
+#sent[hidden]{display:none}
+#sent svg{width:56px;height:56px}
+#sent h3{font-size:clamp(28px,3.2vw,40px)}
+#sent p{color:var(--soft);font-size:18px;max-width:28em}
 #done{display:none;grid-column:1/-1;background:var(--tint);border-radius:14px;padding:16px}
 #done pre{white-space:pre-wrap;font:14px/1.5 var(--body);margin:8px 0 12px;max-height:220px;overflow:auto}
 #done .row{display:flex;gap:10px;flex-wrap:wrap}
@@ -309,6 +314,7 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 <section class="band alt" id="briefing"><div class="wrap two">
   <div><p class="eyebrow" data-i="brE"></p><h2 data-i="brT"></h2><p class="sub" data-i="brS"></p></div>
   <iframe id="tally" title="Briefing" hidden loading="lazy" style="width:100%;height:920px;border:1.5px solid var(--rule);border-radius:24px;background:var(--card)"></iframe>
+  <div id="sent" hidden role="status" tabindex="-1"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="var(--accent)"/><path d="M14 24.500l7 7 13.500-14" fill="none" stroke="var(--onacc)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><h3 data-i="sentT"></h3><p id="sentP"></p><button class="btn ghost" type="button" id="again" data-i="again"></button></div>
   <form id="form" novalidate>
     <label><span data-i="fName"></span><input id="fName" required autocomplete="name"></label>
     <label><span data-i="fMail"></span><input id="fMail" type="email" required autocomplete="email"></label>
@@ -337,7 +343,7 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 
 <script>
 {
-const CFG={brand:"Hookline Studio",instagram:"hookline.studio.br",tiktok:"hookline.studio",email:"contato.hooklinestudio@gmail.com",w3key:"",tally:"",stripe:{}}; // stripe: {teste:"https://buy.stripe.com/...",start:"...",growth:"...",pro:"..."}
+const CFG={brand:"Hookline Studio",instagram:"hookline.studio.br",tiktok:"hookline.studio",email:"contato.hooklinestudio@gmail.com",w3key:"",tally:"",stripe:{pt:{teste:"https://buy.stripe.com/6oU3co4OVfPC1ydfSC0Fi00",start:"https://buy.stripe.com/cNi14gepveLy1ydbCm0Fi02",growth:"https://buy.stripe.com/00wbIUbdj7j62ChbCm0Fi03",pro:"https://buy.stripe.com/4gMcMY2GNeLy5Ot7m60Fi04"},en:{teste:"https://buy.stripe.com/5kQ8wIgxD6f26SxbCm0Fi01",start:"https://buy.stripe.com/9B69AM2GN1YMdgVayi0Fi06",growth:"https://buy.stripe.com/5kQ00cbdj5aY0u99ue0Fi07",pro:"https://buy.stripe.com/fZufZadlr8nadgV5dY0Fi08"}}}; // stripe: {teste:"https://buy.stripe.com/...",start:"...",growth:"...",pro:"..."}
 const T={
 pt:{nav1:"Como funciona",nav2:"Planos",nav3:"Dúvidas",
 eye:"Estúdio de vídeos curtos · Reels, TikTok e Shorts",
@@ -358,7 +364,7 @@ faqE:"Dúvidas",faqT:"Dúvidas frequentes",faqS:"Não achou sua resposta? Mande 
 faq:[["Em quanto tempo recebo?","A primeira versão chega em até 72 horas úteis depois que você envia os arquivos. Cada ajuste leva até 24 horas úteis."],["Preciso de câmera profissional?","Não. Um celular recente, boa luz e o nosso guia de gravação bastam."],["Quantos ajustes posso pedir?","Duas rodadas por vídeo estão incluídas. Ajustes além disso são combinados antes."],["Os vídeos não usados acumulam?","Os vídeos do pacote valem para o mês contratado e podem passar para o mês seguinte uma vez."],["Como envio os arquivos?","Depois da contratação você recebe uma pasta só sua no Google Drive para subir os vídeos."],["Posso cancelar?","Sim, a qualquer momento, sem multa. O mês já pago continua valendo."],["De quem são os direitos dos vídeos?","Os vídeos finais são seus para usar onde quiser, inclusive em anúncios."]],
 brE:"Começar",brT:"Conte sobre o seu projeto",brS:"Preencha em 2 minutos. A gente responde com os próximos passos e o link de pagamento do plano escolhido.",
 fName:"Nome",fMail:"E-mail",fPhone:"WhatsApp",fBrand:"Marca ou @ do Instagram",fPlan:"Plano",fBiz:"O que você vende?",fGoal:"Qual o objetivo dos vídeos?",fRef:"Links de vídeos que você gosta (opcional)",fSend:"Enviar briefing",
-dT:"Não conseguimos enviar automaticamente. Envie esta mensagem para o nosso e-mail:",sending:"Enviando...",sent:"Recebemos o seu briefing. A resposta chega no seu e-mail com os próximos passos.",go:"Enviar por e-mail",copy:"Copiar mensagem",copied:"Copiado",need:"Preencha nome e e-mail.",
+dT:"Não conseguimos enviar automaticamente. Envie esta mensagem para o nosso e-mail:",sending:"Enviando...",sentT:"Briefing enviado e confirmado",again:"Enviar outro briefing",sent:"Recebemos o seu pedido. A resposta com os próximos passos vai para {e}.",go:"Enviar por e-mail",copy:"Copiar mensagem",copied:"Copiado",need:"Preencha nome e e-mail.",
 foot:"Estúdio de vídeos curtos que vendem. Roteiro e edição de Reels, TikTok e Shorts, com atendimento no Brasil e no exterior.",
 fNav:"Navegação",fCont:"Contato",fLegal:"Legal",rights:"Todos os direitos reservados.",tm:"Instagram, TikTok e YouTube são marcas de seus respectivos donos. Os vídeos de exemplo desta página são demonstrações criadas pelo estúdio.",
 legal:{terms:["Termos de serviço",[["Serviço.","O Hookline Studio entrega roteiro e edição de vídeos curtos conforme o plano contratado."],["Prazos.","A primeira versão chega em até 72 horas úteis depois do envio dos arquivos. Cada rodada de ajuste leva até 24 horas úteis."],["Ajustes.","Cada vídeo inclui 2 rodadas de ajuste. Mudanças além disso são combinadas antes."],["Planos mensais.","O pagamento é antecipado e não há fidelidade. Você pode cancelar quando quiser e o mês já pago continua valendo. Vídeos não usados passam para o mês seguinte uma única vez."],["Direitos.","Depois do pagamento, os vídeos finais são seus para usar onde quiser, inclusive em anúncios. Você garante que tem direito de uso sobre o material que envia. Só mostramos seu vídeo no nosso portfólio com a sua autorização."],["Contato.","Dúvidas sobre estes termos: contato.hooklinestudio@gmail.com."]]],
@@ -383,7 +389,7 @@ faqE:"FAQ",faqT:"Questions",faqS:"Didn't find your answer? Ask in the briefing a
 faq:[["How fast will I get it?","The first cut arrives within 72 business hours after you upload your files. Each revision takes up to 24 business hours."],["Do I need a pro camera?","No. A recent phone, good light and our filming guide are enough."],["How many revisions can I ask for?","Two rounds per video are included. Anything beyond that is agreed upfront."],["Do unused videos roll over?","Package videos are for the month you paid for and can roll over to the next month once."],["How do I send my files?","After you sign up you get your own Google Drive folder to upload your footage."],["Can I cancel?","Yes, anytime, with no fee. The month you paid for stays active."],["Who owns the videos?","The final videos are yours to use anywhere, including in ads."]],
 brE:"Get started",brT:"Tell us about your project",brS:"It takes 2 minutes. We'll reply with next steps and the payment link for your plan.",
 fName:"Name",fMail:"Email",fPhone:"WhatsApp or phone",fBrand:"Brand or Instagram handle",fPlan:"Plan",fBiz:"What do you sell?",fGoal:"What should the videos achieve?",fRef:"Links to videos you like (optional)",fSend:"Send briefing",
-dT:"We could not send it automatically. Please email us this message:",sending:"Sending...",sent:"We got your briefing. We will reply by email with the next steps.",go:"Send by email",copy:"Copy message",copied:"Copied",need:"Please fill in name and email.",
+dT:"We could not send it automatically. Please email us this message:",sending:"Sending...",sentT:"Briefing sent and confirmed",again:"Send another briefing",sent:"We got your request. The reply with next steps will go to {e}.",go:"Send by email",copy:"Copy message",copied:"Copied",need:"Please fill in name and email.",
 foot:"A studio for short videos that sell. Scripting and editing of Reels, TikTok and Shorts, for clients in Brazil and worldwide.",
 fNav:"Navigation",fCont:"Contact",fLegal:"Legal",rights:"All rights reserved.",tm:"Instagram, TikTok and YouTube are trademarks of their respective owners. The sample videos on this page are demos made by the studio.",
 legal:{terms:["Terms of service",[["Service.","Hookline Studio delivers scripting and editing of short videos according to the plan you choose."],["Timing.","The first cut arrives within 72 business hours after you upload your files. Each revision round takes up to 24 business hours."],["Revisions.","Each video includes 2 revision rounds. Anything beyond that is agreed upfront."],["Monthly plans.","Plans are paid in advance with no contract. You can cancel anytime and the month you paid for stays active. Unused videos roll over to the next month once."],["Rights.","After payment, the final videos are yours to use anywhere, including in ads. You confirm you have the right to use the footage you send. We only show your video in our portfolio with your permission."],["Contact.","Questions about these terms: contato.hooklinestudio@gmail.com."]]],
@@ -433,7 +439,7 @@ function render(){
   $("#lpt").setAttribute("aria-pressed",L==="pt");$("#len").setAttribute("aria-pressed",L==="en");
   timeline(d);
   $("#steps").replaceChildren(...d.steps.map((s,i)=>{const b=el("li"),c=el("div");c.append(el("h3",null,s[0]),el("p",null,s[1]));b.append(el("span","n","0"+(i+1)),c,el("span","tag",s[2]));return b}));
-  const link=(p,cls)=>{const a=el("a",cls,p[5]);const pay=CFG.stripe[p[0]];a.href=pay||"#briefing";if(pay){a.target="_blank";a.rel="noopener"}else a.dataset.plan=p[0];return a};
+  const link=(p,cls)=>{const a=el("a",cls,p[5]);const pay=(CFG.stripe[L]||{})[p[0]];a.href=pay||"#briefing";if(pay){a.target="_blank";a.rel="noopener"}else a.dataset.plan=p[0];return a};
   const price=p=>{const pr=el("div","price");pr.append(p[2]);if(p[6])pr.append(el("s",null,p[6]));if(p[3])pr.append(el("small",null,p[3]));return pr};
   const t0=d.plans[0],tl=el("div","l"),tr=el("div","r"),tu=el("ul");t0[4].slice(1).forEach(x=>tu.append(el("li",null,x)));
   tl.append(el("small",null,t0[4][0]),el("h3",null,t0[1]),tu);tr.append(price(t0),link(t0,"btn"));$("#trial").replaceChildren(tl,tr);
@@ -477,12 +483,13 @@ $("#form").addEventListener("submit",async e=>{
     const j=await r.json().catch(()=>({}));clearTimeout(tm);ok=r.ok&&String(j.success)==="true";
   }catch(err){}
   btn.disabled=false;btn.textContent=label;
-  if(ok){$("#dTt").textContent=d.sent;$("#msg").style.display="none";$("#done .row").style.display="none";$("#done").style.display="block";$("#form").querySelectorAll("input:not(#fHp),textarea").forEach(x=>x.value="")}
+  if(ok){$("#sentP").textContent=d.sent.replace("{e}",v("fMail"));$("#done").style.display="none";$("#form").style.display="none";$("#sent").hidden=false;$("#sent").focus();$("#form").querySelectorAll("input:not(#fHp),textarea").forEach(x=>x.value="")}
   else fallback(d,text);
 });
 document.addEventListener("click",e=>{const b=e.target.closest("[data-legal]");if(!b)return;const g=T[L].legal[b.dataset.legal];$("#lgT").textContent=g[0];$("#lgB").replaceChildren(...g[1].map(x=>{const p=el("p");p.append(el("b",null,x[0]+" "),x[1]);return p}));$("#legal").showModal()});
 $("#lgX").addEventListener("click",()=>$("#legal").close());
 $("#legal").addEventListener("click",e=>{if(e.target===e.currentTarget)e.currentTarget.close()});
+$("#again").addEventListener("click",()=>{$("#sent").hidden=true;$("#form").style.display=""});
 function alertBox(t){$("#dTt").textContent="";$("#msg").style.display="";$("#done .row").style.display="";$("#msg").textContent=t;$("#done").style.display="block";$("#go").style.display="none"}
 $("#copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("#msg").textContent);$("#copy").textContent=T[L].copied}catch(e){}});
 let start="",saved="";try{saved=localStorage.getItem("hl-lang")||""}catch(e){}
