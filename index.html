@@ -308,6 +308,7 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 
 <section class="band alt" id="briefing"><div class="wrap two">
   <div><p class="eyebrow" data-i="brE"></p><h2 data-i="brT"></h2><p class="sub" data-i="brS"></p></div>
+  <iframe id="tally" title="Briefing" hidden loading="lazy" style="width:100%;height:920px;border:1.5px solid var(--rule);border-radius:24px;background:var(--card)"></iframe>
   <form id="form" novalidate>
     <label><span data-i="fName"></span><input id="fName" required autocomplete="name"></label>
     <label><span data-i="fMail"></span><input id="fMail" type="email" required autocomplete="email"></label>
@@ -336,7 +337,7 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 
 <script>
 {
-const CFG={brand:"Hookline Studio",instagram:"hookline.studio.br",tiktok:"hookline.studio",email:"contato.hooklinestudio@gmail.com",w3key:"",stripe:{}}; // stripe: {teste:"https://buy.stripe.com/...",start:"...",growth:"...",pro:"..."}
+const CFG={brand:"Hookline Studio",instagram:"hookline.studio.br",tiktok:"hookline.studio",email:"contato.hooklinestudio@gmail.com",w3key:"",tally:"",stripe:{}}; // stripe: {teste:"https://buy.stripe.com/...",start:"...",growth:"...",pro:"..."}
 const T={
 pt:{nav1:"Como funciona",nav2:"Planos",nav3:"Dúvidas",
 eye:"Estúdio de vídeos curtos · Reels, TikTok e Shorts",
@@ -454,6 +455,7 @@ function setLang(l){L=l;try{localStorage.setItem("hl-lang",l)}catch(e){}if(locat
 $("#lpt").addEventListener("click",()=>setLang("pt"));
 $("#len").addEventListener("click",()=>setLang("en"));
 document.addEventListener("click",e=>{const a=e.target.closest("[data-plan]");if(a){$("#fPlan").value=a.dataset.plan}});
+if(CFG.tally){const f=$("#tally");f.src="https://tally.so/embed/"+CFG.tally+"?alignLeft=1&hideTitle=1&transparentBackground=1";f.hidden=false;$("#form").style.display="none"}
 const W3=CFG.w3key||"";const FORM=W3?"https://api.web3forms.com/submit":(CFG.form||(CFG.email?"https://formsubmit.co/ajax/"+CFG.email:""));
 function fallback(d,text){$("#dTt").textContent=d.dT;$("#msg").textContent=text;$("#msg").style.display="";$("#done .row").style.display="";$("#done").style.display="block";
   const go=$("#go");if(CFG.email){go.href="mailto:"+CFG.email+"?subject="+encodeURIComponent(CFG.brand+" briefing")+"&body="+encodeURIComponent(text);go.style.display=""}else go.style.display="none"}
